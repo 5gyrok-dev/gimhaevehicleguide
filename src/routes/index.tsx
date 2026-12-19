@@ -1,10 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { ArrowLeft, Download, FileText, Image as ImageIcon, ArrowRight, Car, ChevronRight, Coins, ListChecks, Receipt, Route as RouteIcon, RotateCcw, Share2, SquareParking, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, Download, FileText, Image as ImageIcon, ArrowRight, Car, ChevronLeft, ChevronRight, Coins, ListChecks, Receipt, Route as RouteIcon, RotateCcw, Share2, SquareParking, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { GuideDetail, GuideHome, GuideList, LanguageButton, LanguageSheet } from '@/components/vehicle-guide/GuideScreens';
-import { uiLabels } from '@/vehicle-guide/ui-labels';
+import { GuideDetail, GuideHome, LanguageButton, LanguageSheet, guideText } from '@/components/vehicle-guide/GuideScreens';
 import { documentFields, documentTitle, fieldText, languageNames, downloadText, languages, previewSize, t, type DocumentKey, type Language } from '@/guide-content';
 import transferBothPreview from '@/assets/form_transfer_both.png.asset.json';
 import transferSellerPreview from '@/assets/form_transfer_seller.png.asset.json';
@@ -31,7 +30,7 @@ export const Route = createFileRoute('/')({
   component: Guide,
 });
 
-type Step = 'start' | 'language' | 'home' | 'guideList' | 'guideDetail' | 'service' | 'visitor' | 'preparation' | 'insurance' | 'insuranceNote' | 'check' | 'checkNote' | 'address' | 'addressNote' | 'example' | 'finish';
+type Step = 'start' | 'language' | 'home' | 'guideDetail' | 'service' | 'visitor' | 'preparation' | 'insurance' | 'insuranceNote' | 'check' | 'checkNote' | 'address' | 'addressNote' | 'example' | 'finish';
 type Service = 'transfer' | 'number';
 type Visitor = 'together' | 'seller' | 'buyer' | 'representative';
 const docs: Record<DocumentKey, { preview: string; pdf: string; file: string }> = {
@@ -80,8 +79,7 @@ function Guide() {
   const [zoomed, setZoomed] = useState(false);
   const [saveOpen, setSaveOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const [chapter, setChapter] = useState(4);
-  const [origin, setOrigin] = useState('center');
+  const [chapter, setChapter] = useState(1);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; startX: number; startY: number } | null>(null);
@@ -114,7 +112,8 @@ function Guide() {
       try { await navigator.clipboard.writeText(SHARE_URL); toast(c.shareCopied); } catch { window.open(SHARE_URL, '_blank'); }
     }
   };
-  const isGuide = step === 'home' || step === 'guideList' || step === 'guideDetail';
+  const isGuide = step === 'home' || step === 'guideDetail';
+  const g = guideText(language);
   const openZoom = () => { setZoom(1); setOffset({ x: 0, y: 0 }); setZoomed(true); };
   useEffect(() => {
     if (!zoomed) return;
@@ -129,16 +128,20 @@ function Guide() {
   const Choice = ({ title, detail, onClick, i = 0 }: { title: string; detail?: string; onClick: () => void; i?: number }) => <Button variant="choice" size="choice" onClick={onClick} className="guide-stagger w-full justify-between text-left" style={{ animationDelay: `${i * 60}ms` }}><span className="min-w-0 flex-1 whitespace-normal"><span className="block text-xl font-bold leading-snug">{title}</span>{detail && <span className="mt-1 block text-xs font-normal leading-snug text-muted-foreground">{detail}</span>}</span><ChevronRight aria-hidden="true" className="ml-3 shrink-0" /></Button>;
 
   return <div className="min-h-screen bg-app">
-    <div className="mx-auto flex min-h-screen w-full max-w-[560px] flex-col bg-app shadow-[0_8px_48px_var(--shadow-app)]">
-      <header className="px-6 pt-6 sm:px-9">
+    <div lang={isGuide ? language : undefined} className={`mx-auto flex min-h-screen w-full flex-col bg-app shadow-[0_8px_48px_var(--shadow-app)] ${isGuide ? 'vg max-w-[480px]' : 'max-w-[560px]'}`}>
+      {isGuide ? <header className="vg-top">
+        <button type="button" onClick={back} aria-label={c.back} title={c.back} className="vg-back"><ChevronLeft aria-hidden="true" /></button>
+        <h1 className={step === 'home' ? 'home' : ''}>{step === 'home' ? g.common.appTitle : g.common.guideTitle}</h1>
+        <div className="justify-self-end"><LanguageButton language={language} label={c.language} onClick={() => setLangOpen(true)} /></div>
+      </header> : <header className="px-6 pt-6 sm:px-9">
         <div className="flex min-h-11 items-center justify-between gap-3">
           {step !== 'start' ? <Button variant="ghost" size="icon" onClick={back} aria-label={c.back} title={c.back} className="-ml-2 shrink-0"><ArrowLeft /></Button> : <div className="h-9 w-9 shrink-0" />}
-          <span className="text-center text-sm font-bold leading-snug text-muted-foreground [word-break:keep-all]">{step === 'guideList' || step === 'guideDetail' ? uiLabels[language].guide : c.app}</span>
+          <span className="text-center text-sm font-bold leading-snug text-muted-foreground [word-break:keep-all]">{c.app}</span>
           <div className="flex min-w-9 shrink-0 items-center justify-end gap-2">{step !== 'start' && !isGuide && <span className="whitespace-nowrap text-right text-sm font-semibold tabular-nums text-muted-foreground">{`${progress} / ${sequence.length}`}</span>}{step !== 'start' && step !== 'language' && <LanguageButton language={language} label={c.language} onClick={() => setLangOpen(true)} />}</div>
         </div>
         {step !== 'start' && !isGuide && <div role="progressbar" aria-valuenow={progress} aria-valuemin={1} aria-valuemax={sequence.length} className="mt-4 h-1.5 overflow-hidden rounded-full bg-secondary"><div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${progress / sequence.length * 100}%` }} /></div>}
-      </header>
-      <main key={`${step}-${docIndex}-${chapter}`} style={step === 'guideDetail' ? { transformOrigin: origin } : undefined} className={`${step === 'guideDetail' ? 'guide-expand' : 'guide-enter'} flex w-full flex-1 flex-col px-6 pb-8 pt-9 sm:px-9`}>
+      </header>}
+      <main key={`${step}-${docIndex}`} className={isGuide ? 'vg-main' : 'guide-enter flex w-full flex-1 flex-col px-6 pb-8 pt-9 sm:px-9'}>
         {step === 'start' && <div className="flex flex-1 flex-col justify-center pb-14 pt-0">
           <div className="mx-auto mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-bold tracking-wider text-secondary-foreground"><span className="h-2.5 w-2.5 rounded-full bg-primary" />VEHICLE REGISTRATION</div>
           <h1 className="text-center text-[2.2rem] font-extrabold leading-tight text-foreground">{c.startTitle}</h1>
@@ -150,9 +153,8 @@ function Guide() {
           <div className="space-y-3">{languages.map((lang, i) => <Choice key={lang} i={i} title={languageNames[lang]} onClick={() => { setLanguage(lang); go('home'); }} />)}</div>
           <div className="mt-auto" />
         </>}
-        {step === 'home' && <GuideHome language={language} onApply={() => go('service')} onGuide={() => go('guideList')} />}
-        {step === 'guideList' && <GuideList language={language} onOpen={(n, o) => { setChapter(n); setOrigin(o); go('guideDetail'); }} />}
-        {step === 'guideDetail' && <GuideDetail language={language} chapter={chapter} onChapter={(n) => { setOrigin('center top'); setChapter(n); window.scrollTo({ top: 0, behavior: 'instant' }); }} />}
+        {step === 'home' && <GuideHome language={language} onApply={() => go('service')} onOpen={(n) => { setChapter(n); go('guideDetail'); }} />}
+        {step === 'guideDetail' && <GuideDetail language={language} page={chapter} onPage={(n) => { setChapter(n); window.scrollTo({ top: 0, behavior: 'instant' }); }} />}
         {step === 'service' && <>
           <p className="mb-2 text-xs font-bold uppercase text-primary">01 · SERVICE</p><h1 className="mb-8 text-[1.9rem] font-extrabold leading-snug">{c.service}</h1>
           <div className="space-y-4"><Choice title={c.transfer} detail={c.transferDetail} onClick={() => { if (service !== 'transfer') { setService('transfer'); setVisitor(null); setInsurance(null); setKnowsAddress(null); } setDocIndex(0); go('visitor'); }} /><Choice i={1} title={c.number} detail={c.numberDetail} onClick={() => { if (service !== 'number') { setService('number'); setVisitor(null); setInsurance(null); setKnowsAddress(null); } setDocIndex(0); go('example'); }} /></div>

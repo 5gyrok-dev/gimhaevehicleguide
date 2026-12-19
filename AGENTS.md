@@ -13,5 +13,5 @@
 - Use the supplied PDF assets unchanged as originals and their rendered first-page previews only for touch zoom; never recreate or modify the official forms.
 - Keep navigation choices in client component state; the guide does not collect or persist personal information.
 - Give each visitor-specific transfer form its own document key and asset mapping so adding a branch cannot replace another visitor's official form.
-- Keep booklet (「차량 안내」) text only in the generated per-language files under `src/vehicle-guide/`, produced from the review sheet by `scripts/vehicle-guide-from-sheet.py`; never hand-edit them or write booklet copy in screen code, because the text must stay identical to the approved sheet.
-- Keep UI labels that are not in the review sheet in `src/vehicle-guide/ui-labels.ts` so they can be native-reviewed separately from booklet text.
+- Keep all 「자동차 종합 안내」 copy, phone numbers, links and fine amounts only in `src/data/guideContent.ts` (supplied by the owner, stored unmodified); screens read from it and never hard-code or retranslate them, so one line there updates every screen and language.
+- Style the guide screens with the `vg-*` classes in `src/styles.css`, which mirror the owner's design mockup CSS, so mockup values can be compared one to one.

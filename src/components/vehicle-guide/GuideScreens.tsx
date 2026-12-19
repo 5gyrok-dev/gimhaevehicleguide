@@ -1,11 +1,10 @@
+// 「자동차 종합 안내」 화면. 글자·전화번호·링크·금액은 모두 src/data/guideContent.ts 에서만 가져온다.
 import { useState } from 'react';
-import { Bike, BookOpen, Check, ChevronRight, ClipboardCheck, CreditCard, FileCheck, FileText, Globe, Percent, Phone, ShieldCheck, SquareParking, TriangleAlert, type LucideIcon } from 'lucide-react';
+import { Check, Globe } from 'lucide-react';
 import { languageNames, languages, type Language } from '@/guide-content';
-import { chapterEntries, chapterNumbers, chapterTitleId, guideText, hasContent, phonesOf, type Entry } from '@/vehicle-guide';
-import { uiLabels } from '@/vehicle-guide/ui-labels';
+import { CONTACTS, FINES, GUIDE, LINKS, telHref, type GuideText } from '@/data/guideContent';
 
-const chapterIcons: Record<number, LucideIcon> = { 1: Percent, 2: FileCheck, 3: Bike, 4: ClipboardCheck, 5: ShieldCheck, 6: SquareParking, 7: TriangleAlert, 8: CreditCard };
-const two = (n: number) => String(n).padStart(2, '0');
+export const guideText = (language: Language): GuideText => GUIDE[language] ?? GUIDE.ko;
 
 export function LanguageButton({ language, label, onClick }: { language: Language; label: string; onClick: () => void }) {
   return <button type="button" onClick={onClick} aria-label={label} title={label} className="inline-flex h-11 shrink-0 cursor-pointer items-center">
@@ -26,112 +25,246 @@ export function LanguageSheet({ language, title, onPick, onClose }: { language: 
   </div>;
 }
 
-function Preface({ language }: { language: Language }) {
-  const text = guideText(language, '0.00');
-  return text ? <p className="text-center text-xs leading-relaxed text-muted-foreground">{text}</p> : null;
-}
-
-function IconTile({ icon: Icon, inverted = false }: { icon: LucideIcon; inverted?: boolean }) {
-  return <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${inverted ? 'bg-white/20 text-white' : 'bg-guide-soft text-guide'}`}><Icon aria-hidden="true" className="h-5 w-5" /></span>;
-}
-
-export function GuideHome({ language, onApply, onGuide }: { language: Language; onApply: () => void; onGuide: () => void }) {
-  const l = uiLabels[language];
-  return <>
-    <div className="space-y-3">
-      <button type="button" onClick={onApply} className="guide-stagger flex min-h-[5.5rem] w-full cursor-pointer items-center gap-4 rounded-[18px] bg-guide px-5 py-4 text-left text-white transition-transform duration-200 active:scale-[0.98]">
-        <IconTile icon={FileText} inverted /><span className="min-w-0 flex-1 text-xl font-bold leading-snug">{l.apply}</span><ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0" />
-      </button>
-      <button type="button" onClick={onGuide} style={{ animationDelay: '60ms' }} className="guide-stagger flex min-h-[5.5rem] w-full cursor-pointer items-center gap-4 rounded-[18px] border border-guide-line bg-card px-5 py-4 text-left text-foreground transition-[transform,border-color] duration-200 hover:border-guide active:scale-[0.98]">
-        <IconTile icon={BookOpen} /><span className="min-w-0 flex-1 text-xl font-bold leading-snug">{l.guide}</span><ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-guide" />
-      </button>
-    </div>
-    <div className="mt-auto pt-10"><Preface language={language} /></div>
-  </>;
-}
-
-export function GuideList({ language, onOpen }: { language: Language; onOpen: (chapter: number, origin: string) => void }) {
-  const [selected, setSelected] = useState<number | null>(null);
-  return <>
-    <ul className="grid grid-cols-2 gap-3">{chapterNumbers.map((n) => {
-      const Icon = chapterIcons[n] ?? FileText;
-      const ready = hasContent(n);
-      const on = selected === n;
-      return <li key={n} className="flex">
-        <button type="button" disabled={!ready || selected !== null} onClick={(e) => {
-          const card = e.currentTarget.getBoundingClientRect();
-          const box = e.currentTarget.closest('main')?.getBoundingClientRect();
-          const origin = box ? `${card.left + card.width / 2 - box.left}px ${card.top + card.height / 2 - box.top}px` : 'center';
-          setSelected(n);
-          window.setTimeout(() => onOpen(n, origin), 200);
-        }} className={`flex min-h-[8.5rem] w-full flex-col rounded-[18px] border bg-card p-4 text-left transition-[border-color,box-shadow,background-color] duration-200 ${on ? 'border-guide bg-guide-soft shadow-[0_0_0_3px_var(--guide-ring)]' : 'border-guide-line'} ${ready ? 'cursor-pointer hover:border-guide' : 'opacity-45'}`}>
-          <span className="flex items-start justify-between"><IconTile icon={Icon} /><span className="text-xs font-bold tabular-nums text-muted-foreground">{two(n)}</span></span>
-          <span className="mt-3 text-base font-bold leading-snug text-foreground">{guideText(language, chapterTitleId(n))}</span>
-        </button>
-      </li>;
-    })}</ul>
-    <div className="mt-auto pt-10"><Preface language={language} /></div>
-  </>;
-}
-
-const tel = (n: string) => `tel:${n.replaceAll('-', '')}`;
-
-/** 문의 줄: 글자는 그대로, 번호마다 전화 버튼. 번호가 여러 개면 줄에 적힌 번호 글자를 버튼에 그대로 보여 준다. */
-function Contact({ text }: { text: string }) {
-  const phones = phonesOf(text);
-  const [only] = phones;
-  if (phones.length === 1 && only) return <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-    <p className="min-w-0 text-base font-bold leading-snug text-foreground">{text}</p>
-    <a href={tel(only.tel)} aria-label={only.tel} title={only.tel} className="flex h-12 w-14 shrink-0 items-center justify-center rounded-2xl bg-guide text-white transition-transform duration-200 active:scale-95"><Phone aria-hidden="true" className="h-5 w-5" /></a>
-  </div>;
-  return <div className="space-y-2.5">
-    <p className="text-base font-bold leading-snug text-foreground">{text}</p>
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">{phones.map((p) => <a key={p.tel} href={tel(p.tel)} aria-label={p.tel} title={p.tel} className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-guide px-2 text-[0.9rem] whitespace-nowrap font-bold tabular-nums text-white transition-transform duration-200 active:scale-95"><Phone aria-hidden="true" className="h-4 w-4 shrink-0" />{p.label}</a>)}</div>
-  </div>;
-}
-
-type Row = Entry & { text: string };
-type Tone = 'plain' | 'soft' | 'warn';
-type Block = { contact: Row } | { tone: Tone; rows: Row[] };
-const toneOf = (r: Row): Tone => r.warn ? 'warn' : r.kind === 'note' ? 'soft' : 'plain';
-const cardTone: Record<Tone, string> = {
-  plain: 'divide-guide-line border-guide-line bg-card text-foreground',
-  soft: 'divide-guide-line border-guide-line bg-guide-soft text-foreground',
-  warn: 'divide-warn-line border-warn-line bg-warn-soft text-warn',
+/* ───────── 아이콘 (시안 부록 A·B의 경로 그대로) ───────── */
+const TILE_ICONS = [
+  '<circle cx="12" cy="12" r="9"/><path d="M7.5 8.5l2 7 2.5-6 2.5 6 2-7M6.5 11.5h11M6.5 14h11"/>',
+  '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>',
+  '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/>',
+  '<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h2.5l2 6.5M5.5 17.5 9 9h6l3.5 8.5M9 9 8 6H6"/>',
+  '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+  '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>',
+  '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',
+];
+const FORBID_ICONS = [
+  '<path d="M8 21V11a4 4 0 0 1 8 0v10"/><path d="M6 21h12"/><path d="M12 7V4.5M10 4.5h4"/><path d="M8 14H5.5v3H8M16 14h2.5v3H16"/>',
+  '<path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/>',
+  '<rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 11h16"/><path d="M8 17.5V21M16 17.5V21"/><circle cx="8" cy="14.3" r=".9"/><circle cx="16" cy="14.3" r=".9"/>',
+  '<rect x="4" y="3" width="16" height="3.2" rx=".6"/><rect x="4" y="8.4" width="16" height="3.2" rx=".6"/><rect x="4" y="13.8" width="16" height="3.2" rx=".6"/><path d="M4 20h16"/>',
+  '<circle cx="12" cy="4.8" r="1.9"/><path d="M12 8.5v6M8 11l4-2.5 4 2.5"/><path d="M12 14.5 9.5 21M12 14.5l2.5 6.5"/>',
+];
+const I = {
+  form: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  right: '<path d="m9 18 6-6-6-6"/>',
+  external: '<path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>',
 };
-
-/** 한 줄을 그린다. 글자는 그대로 두고, " | "로 나뉜 표 줄만 칸마다 줄을 바꿔 배치한다. */
-function Line({ row }: { row: Row }) {
-  const base = 'whitespace-pre-line text-[0.95rem] leading-relaxed [overflow-wrap:anywhere]';
-  if (row.kind === 'heading') return <p className={`${base} py-4 font-extrabold`}>{row.text}</p>;
-  const cells = row.kind === 'row' ? row.text.split(' | ') : [row.text];
-  const [first, ...rest] = cells;
-  if (rest.length === 0) return <p className={`${base} py-4 font-medium`}>{first}</p>;
-  return <div className="py-3.5"><p className={`${base} font-bold`}>{first}</p>{rest.map((cell, i) => <p key={i} className={`${base} mt-0.5 font-medium`}>{cell}</p>)}</div>;
+function Icon({ d, w = 2, className }: { d: string; w?: number; className?: string }) {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" className={className ?? ''} dangerouslySetInnerHTML={{ __html: d }} />;
 }
 
-export function GuideDetail({ language, chapter, onChapter }: { language: Language; chapter: number; onChapter: (chapter: number) => void }) {
-  const rows: Row[] = chapterEntries(chapter).flatMap((e) => { const text = guideText(language, e.id); return text ? [{ ...e, text }] : []; });
-  const contacts = rows.filter((r) => r.kind === 'contact');
-  // 문의가 하나면 화면 아래에 고정하고, 여러 개(1·2장)면 책자처럼 각 내용 바로 아래에 둔다.
-  const inlineContacts = contacts.length > 1;
-  // 책자 순서대로 카드로 묶는다(글자는 그대로): 제목·※ 줄·새 굵은 항목은 새 카드, 표 줄 뒤의 일반 줄도 새 카드.
-  const blocks: Block[] = [];
-  for (const r of rows) {
-    if (r.kind === 'contact') { if (inlineContacts) blocks.push({ contact: r }); continue; }
-    const last = blocks.at(-1);
-    const prev = last && 'rows' in last ? last.rows.at(-1) : undefined;
-    const joins = last && 'rows' in last && prev && last.tone === toneOf(r) && r.kind !== 'heading' && r.kind !== 'note' && prev.kind !== 'note' && !r.section && !(r.kind === 'item' && prev.kind === 'row');
-    if (joins) last.rows.push(r); else blocks.push({ tone: toneOf(r), rows: [r] });
-  }
+/** 문구 안의 표시 처리: **굵게**, {{파란 숫자}}, \n 줄바꿈. 글자 자체는 바꾸지 않는다. */
+export function RichText({ text }: { text: string }) {
+  return <>{text.split('\n').map((line, i) => <span key={i}>{i > 0 && <br />}{line.split(/(\*\*.+?\*\*|\{\{.+?\}\})/).map((part, j) =>
+    part.startsWith('**') && part.endsWith('**') && part.length > 4 ? <b key={j}>{part.slice(2, -2)}</b>
+      : part.startsWith('{{') && part.endsWith('}}') && part.length > 4 ? <span key={j} className="vg-hl">{part.slice(2, -2)}</span>
+        : part)}</span>)}</>;
+}
+
+type Call = { n: string; label?: string };
+function Contact({ t, calls, bare = false }: { t: GuideText; calls: Call[]; bare?: boolean }) {
+  return <div className={`vg-contact${bare ? ' bare' : ''}`}>
+    <div className="vg-contact-h">{t.common.call}</div>
+    <div className="vg-calls">{calls.map((c) => <a key={c.n} className="vg-call" href={telHref(c.n)}><Icon d={I.phone} />{c.label ? <span><small>{c.label}</small>{c.n}</span> : c.n}</a>)}</div>
+  </div>;
+}
+const Notice = ({ text, info = false }: { text: string; info?: boolean }) => <div className={`vg-notice${info ? ' info' : ''}`}><RichText text={text} /></div>;
+const K = ({ children, rowSpan }: { children: React.ReactNode; rowSpan?: number }) => <td className="k" {...(rowSpan ? { rowSpan } : {})}><div className="kin">{children}</div></td>;
+function Seg({ labels, value, onChange }: { labels: [string, string]; value: number; onChange: (i: number) => void }) {
+  return <div className="vg-seg" role="tablist">{labels.map((label, i) => <button key={i} type="button" role="tab" aria-selected={value === i} className={value === i ? 'on' : ''} onClick={() => onChange(i)}>{label}</button>)}</div>;
+}
+const Footer = ({ t }: { t: GuideText }) => <footer className="vg-footer">{t.common.footer}</footer>;
+const delinquentCalls = (t: GuideText): Call[] => [{ n: CONTACTS.delinquentTax, label: t.common.labelTax }, { n: CONTACTS.delinquentFine, label: t.common.labelFine }];
+const won = (n: number) => n.toLocaleString('en-US');
+
+export function GuideHome({ language, onApply, onOpen }: { language: Language; onApply: () => void; onOpen: (page: number) => void }) {
+  const t = guideText(language);
   return <>
-    <nav className="grid grid-cols-8 gap-1.5">{chapterNumbers.map((n) => <button key={n} type="button" disabled={!hasContent(n)} aria-current={n === chapter ? 'page' : undefined} aria-label={guideText(language, chapterTitleId(n))} onClick={() => onChapter(n)} className={`flex h-11 items-center justify-center rounded-full border text-sm font-bold tabular-nums transition-colors duration-200 ${n === chapter ? 'border-guide bg-guide text-white' : 'border-guide-line bg-card text-muted-foreground'} ${hasContent(n) ? 'cursor-pointer' : 'opacity-45'}`}>{n}</button>)}</nav>
-    <p className="mt-6 text-sm font-bold tabular-nums text-guide">{two(chapter)}</p>
-    <h1 className="mt-1 text-[1.6rem] font-extrabold leading-snug text-foreground [overflow-wrap:anywhere]">{guideText(language, chapterTitleId(chapter))}</h1>
-    <div className="mt-5 space-y-3">{blocks.map((b) => 'contact' in b
-      ? <div key={b.contact.id} className="rounded-[18px] border border-guide/25 bg-card px-5 py-4"><Contact text={b.contact.text} /></div>
-      : <div key={b.rows[0]?.id} className={`divide-y rounded-[18px] border px-5 ${cardTone[b.tone]}`}>{b.rows.map((r) => <Line key={r.id} row={r} />)}</div>)}</div>
-    <div className="mt-auto pb-5 pt-10"><Preface language={language} /></div>
-    {!inlineContacts && contacts.length > 0 && <div className="sticky bottom-0 -mx-6 -mb-8 space-y-2 border-t border-guide-line bg-card px-6 py-3 sm:-mx-9 sm:px-9">{contacts.map((r) => <Contact key={r.id} text={r.text} />)}</div>}
+    <button type="button" className="vg-home" onClick={onApply}>
+      <span className="t"><Icon d={I.form} w={1.6} /></span>
+      <span className="tx"><b>{t.common.formTitle}</b><small>{t.common.formSub}</small></span>
+      <Icon d={I.right} className="go" />
+    </button>
+    <h2 className="vg-sec-h">{t.common.guideTitle}</h2>
+    <div className="vg-fill">{t.tiles.map((name, i) => <button key={i} type="button" className="vg-tile" onClick={() => onOpen(i + 1)}><Icon d={TILE_ICONS[i] ?? ''} w={1.7} /><b>{name}</b></button>)}</div>
+    <Footer t={t} />
+  </>;
+}
+
+function P1({ t }: { t: GuideText }) {
+  const [tab, setTab] = useState(0);
+  const p = t.p1;
+  return <>
+    <Seg labels={[p.tabTax, p.tabCar]} value={tab} onChange={setTab} />
+    {tab === 0 ? <div className="vg-card">
+      <p className="vg-big-row">{p.taxLead}</p>
+      <dl className="vg-kv mt"><div><dt>{p.deadlineLabel}</dt><dd><RichText text={p.deadline} /><small>{p.deadlineSub}</small></dd></div></dl>
+      <Notice text={p.taxWarn} />
+      <Contact t={t} calls={CONTACTS.acquisitionTax.map((n) => ({ n }))} />
+    </div> : <div className="vg-card">
+      <p className="vg-big-row">{p.carLead}</p>
+      <Notice text={p.carWarn} />
+      <Contact t={t} calls={CONTACTS.vehicleTax.map((n) => ({ n }))} />
+    </div>}
+  </>;
+}
+function P2({ t }: { t: GuideText }) {
+  const p = t.p2;
+  return <>
+    <p className="vg-lead"><RichText text={p.lead} /></p>
+    <div className="vg-card">
+      <table className="vg-tbl c3">
+        <thead><tr><th className="c">{p.colType}</th><th>{p.colDeadline}</th><th>{p.colBase}</th></tr></thead>
+        <tbody>{t.common.reasons.map((r, i) => <tr key={i}><K>{r.name}</K><td><span className="n">{r.days}</span></td><td className="b">{p.bases[i] ?? ''}</td></tr>)}</tbody>
+      </table>
+      <Notice text={p.warn} />
+      <details className="vg-details">
+        <summary>{p.docsTitle}<Icon d={I.down} /></summary>
+        <div className="in">
+          <div className="doc"><b>{p.docCommonLabel}</b>{p.docCommon}</div>
+          <div className="doc"><b>{p.docBuyerLabel}</b>{p.docBuyer}</div>
+          <div className="doc"><b>{p.docSellerLabel}</b>{p.docSeller}</div>
+        </div>
+      </details>
+      <Contact t={t} calls={[{ n: CONTACTS.transferPenalty }]} />
+    </div>
+  </>;
+}
+function P3({ t }: { t: GuideText }) {
+  const p = t.p3;
+  return <>
+    <p className="vg-lead"><RichText text={p.lead} /></p>
+    <div className="vg-card">
+      <dl className="vg-kv"><div><dt>{p.label}</dt><dd className="lg"><RichText text={p.value} /><small>{p.sub}</small></dd></div></dl>
+      <Notice text={p.warn} />
+      <details className="vg-details">
+        <summary>{p.docsTitle}<Icon d={I.down} /></summary>
+        <div className="in"><ol className="docs">{p.docs.map((d, i) => <li key={i}>{d}</li>)}</ol></div>
+      </details>
+      <Contact t={t} calls={[{ n: CONTACTS.deregistration }]} />
+    </div>
+  </>;
+}
+function P4({ t }: { t: GuideText }) {
+  const p = t.p4;
+  const reasons = t.common.reasons;
+  return <div className="vg-card">
+    <table className="vg-tbl c3 grp">
+      <thead><tr><th className="c">{p.colReport}</th><th>{p.colType}</th><th>{p.colDeadline}</th></tr></thead>
+      <tbody>
+        <tr><K>{p.use}</K><td colSpan={2} className="b"><RichText text={p.useText} /></td></tr>
+        {reasons.map((r, i) => <tr key={i} className={i === 0 ? 'g' : ''}>{i === 0 && <K rowSpan={reasons.length}>{p.change}<small>{p.changeSub}</small></K>}<td className="b">{r.name}</td><td><span className="n">{r.days}</span></td></tr>)}
+        <tr className="g"><K>{p.close}</K><td className="b"><RichText text={p.closeText} /></td><td><span className="n">{p.closeDays}</span></td></tr>
+      </tbody>
+    </table>
+    <Notice text={p.warn} />
+    <Contact t={t} calls={[{ n: CONTACTS.twoWheeler }]} />
+  </div>;
+}
+function P5({ t }: { t: GuideText }) {
+  const p = t.p5;
+  return <>
+    <p className="vg-lead"><RichText text={p.lead} /><small>{p.note}</small></p>
+    <div className="vg-card">
+      <dl className="vg-kv">
+        <div><dt>{p.labelPrep}</dt><dd><RichText text={p.prep} /></dd></div>
+        <div><dt>{p.labelCycle}</dt><dd>{p.cycle.map((c, i) => <div key={i} className={i > 0 ? 'gap' : ''}>{c.t}<small>{c.s}</small></div>)}</dd></div>
+        <div><dt>{p.labelPeriod}</dt><dd><RichText text={p.period} /><small>{p.periodSub}</small></dd></div>
+        <div><dt>{p.labelAlert}</dt><dd><RichText text={p.alert} /><small>{p.alertSub}</small></dd></div>
+      </dl>
+      <Notice text={p.warn} />
+      <Contact t={t} calls={[{ n: CONTACTS.inspection }]} />
+    </div>
+  </>;
+}
+function P6({ t }: { t: GuideText }) {
+  const p = t.p6;
+  const rows: [string, string[]][] = [[p.moto, [p.pill1, p.pillProp]], [p.private, [p.pill1, p.pillProp]], [p.business, [p.pill1, p.pill2, p.pillProp]]];
+  return <>
+    <p className="vg-lead"><RichText text={p.lead} /></p>
+    <div className="vg-card">
+      {rows.map(([name, pills], i) => <div key={i} className="vg-vrow"><b>{name}</b><div>{pills.map((x, j) => <span key={j}>{x}</span>)}</div></div>)}
+      <Notice text={p.info} info />
+      <Notice text={p.warn} />
+      <Contact t={t} calls={[{ n: CONTACTS.insurance }]} />
+    </div>
+  </>;
+}
+function P7({ t }: { t: GuideText }) {
+  const [tab, setTab] = useState(0);
+  const p = t.p7;
+  const fines: [string, readonly (readonly [number, number])[]][] = [[p.placeGeneral, [FINES.general.car, FINES.general.van]], [p.placeChild, [FINES.child.car, FINES.child.van]]];
+  const cars = [p.carPassenger, p.carVan];
+  return <>
+    <p className="vg-lead"><RichText text={p.lead} /></p>
+    <Seg labels={[p.tabFine, p.tabRoad]} value={tab} onChange={setTab} />
+    <div className="vg-card">
+      {tab === 0 ? <>
+        <p className="vg-desc">{p.unit}<span className="sep" aria-hidden="true">|</span>{p.discount}</p>
+        <table className="vg-tbl c4">
+          <thead><tr><th className="c">{p.colPlace}</th><th className="c">{p.colCar}</th><th className="c">{p.colFine}</th><th className="c">{p.colPay}</th></tr></thead>
+          <tbody>{fines.map(([place, list], gi) => list.map(([fine, pay], i) => <tr key={`${gi}-${i}`}>{i === 0 && <K rowSpan={list.length}><RichText text={place} /></K>}<td className="c">{cars[i] ?? ''}</td><td className="c num">{won(fine)}</td><td className="c num sub">{won(pay)}</td></tr>))}</tbody>
+        </table>
+      </> : <>
+        <table className="vg-tbl">
+          <tbody>{p.road.map((r, i) => <tr key={i}><td>{r.line}</td><td className="c"><span className="rule">{r.rule}</span>{r.sub && <small>{r.sub}</small>}</td></tr>)}</tbody>
+        </table>
+        <div className="vg-forbid">
+          <div className="gh"><i /><b>{p.forbidTitle}</b><i /></div>
+          <div className="gr">{p.forbid.map((label, i) => <div key={i}><Icon d={FORBID_ICONS[i] ?? ''} w={1.7} /><span>{label}</span></div>)}</div>
+        </div>
+      </>}
+      <Contact t={t} calls={[{ n: CONTACTS.parking }]} />
+    </div>
+    <a className="vg-link" href={LINKS.parkingSms} target="_blank" rel="noopener noreferrer">
+      <span className="t"><b>{p.linkTitle}</b><small>{p.linkSub}</small></span>
+      <span className="pill">{p.linkPill}<Icon d={I.external} /></span>
+    </a>
+  </>;
+}
+function P8({ t }: { t: GuideText }) {
+  const p = t.p8;
+  return <>
+    <p className="vg-lead"><RichText text={p.lead} /></p>
+    {p.items.map((item, i) => <div key={i} className="vg-row"><em>{String(i + 1).padStart(2, '0')}</em><div><h3>{item.t}</h3>{item.d && <p><RichText text={item.d} /></p>}</div></div>)}
+    <div className="vg-card after-rows"><Contact t={t} calls={delinquentCalls(t)} bare /></div>
+  </>;
+}
+function P9({ t }: { t: GuideText }) {
+  const p = t.p9;
+  return <div className="vg-card">
+    <table className="vg-tbl">
+      <thead><tr><th className="c">{p.colMethod}</th><th>{p.colInfo}</th></tr></thead>
+      <tbody>
+        <tr><K>{p.direct}</K><td><RichText text={p.directText} /></td></tr>
+        <tr><K>{p.virtual}</K><td><RichText text={p.virtualText} /></td></tr>
+        <tr><K>{p.card}</K><td><RichText text={p.cardTitle} /><small>{p.cardSub}</small></td></tr>
+        <tr><K>{p.wetax}</K><td>
+          <ol className="st">{p.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+          <a className="wl" href={LINKS.wetax} target="_blank" rel="noopener noreferrer">{LINKS.wetaxLabel}<Icon d={I.external} /></a>
+        </td></tr>
+      </tbody>
+    </table>
+    <Contact t={t} calls={delinquentCalls(t)} />
+  </div>;
+}
+
+const PAGES = [P1, P2, P3, P4, P5, P6, P7, P8, P9];
+export const guidePageCount = PAGES.length;
+
+export function GuideDetail({ language, page, onPage }: { language: Language; page: number; onPage: (page: number) => void }) {
+  const t = guideText(language);
+  const Page = PAGES[page - 1] ?? P1;
+  return <>
+    <nav className="vg-tabs">{PAGES.map((_, i) => <button key={i} type="button" aria-current={i + 1 === page ? 'page' : undefined} aria-label={t.titles[i] ?? String(i + 1)} className={i + 1 === page ? 'on' : ''} onClick={() => onPage(i + 1)}>{i + 1}</button>)}</nav>
+    <div className="vg-ptitle"><small>{String(page).padStart(2, '0')}</small><h2>{t.titles[page - 1] ?? ''}</h2></div>
+    <Page key={page} t={t} />
+    <div className="vg-pager">
+      {page > 1 && <button type="button" className="prev" onClick={() => onPage(page - 1)}>← {t.common.prev}</button>}
+      {page < PAGES.length && <button type="button" className="next" onClick={() => onPage(page + 1)}>{t.common.next} →</button>}
+    </div>
+    <Footer t={t} />
   </>;
 }
