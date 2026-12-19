@@ -157,6 +157,7 @@
 .vg-contact.bare { margin-top: 0; padding-top: 0; border-top: 0; }
 .vg-contact-h { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
 .vg-calls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.vg-calls.stacked { grid-template-columns: minmax(0, 1fr); }
 .vg-call { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 10px; border-radius: 16px; background: var(--guide); color: #fff; font-weight: 700; font-size: 15.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .vg-call svg { width: 16px; height: 16px; }
 .vg-call span { display: flex; flex-direction: column; line-height: 1.2; white-space: normal; }
@@ -181,6 +182,9 @@
 .vg-vrow > b { flex: none; min-width: 62px; max-width: 96px; font-size: 15px; text-align: center; }
 .vg-vrow > div { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .vg-vrow span { background: var(--guide-soft); color: var(--guide); border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 700; }
+.vg-vrow.business > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 1; }
+.vg-vrow.business span { padding: 7px 8px; text-align: center; overflow-wrap: anywhere; }
+.vg[lang="ko"] .vg-vrow.business span { white-space: nowrap; }
 .vg-forbid { margin-top: 14px; }
 .vg-forbid .gh { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .vg-forbid .gh i { flex: 1; height: 1px; background: var(--vg-red-rule); }

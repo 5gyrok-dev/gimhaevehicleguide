@@ -64,10 +64,10 @@ export function RichText({ text }: { text: string }) {
 }
 
 type Call = { n: string; label?: string };
-function Contact({ t, calls, bare = false }: { t: GuideText; calls: Call[]; bare?: boolean }) {
+function Contact({ t, calls, bare = false, stacked = false }: { t: GuideText; calls: Call[]; bare?: boolean; stacked?: boolean }) {
   return <div className={`vg-contact${bare ? ' bare' : ''}`}>
     <div className="vg-contact-h">{t.common.call}</div>
-    <div className="vg-calls">{calls.map((c) => <a key={c.n} className="vg-call" href={telHref(c.n)}><Icon d={I.phone} />{c.label ? <span><small>{c.label}</small>{c.n}</span> : c.n}</a>)}</div>
+    <div className={`vg-calls${stacked ? ' stacked' : ''}`}>{calls.map((c) => <a key={c.n} className="vg-call" href={telHref(c.n)}><Icon d={I.phone} />{c.label ? <span><small>{c.label}</small>{c.n}</span> : c.n}</a>)}</div>
   </div>;
 }
 const Notice = ({ text, info = false }: { text: string; info?: boolean }) => <div className={`vg-notice${info ? ' info' : ''}`}><RichText text={text} /></div>;
@@ -102,11 +102,11 @@ function P1({ t }: { t: GuideText }) {
       <p className="vg-big-row">{p.taxLead}</p>
       <dl className="vg-kv mt"><div><dt>{p.deadlineLabel}</dt><dd><RichText text={p.deadline} /><small>{p.deadlineSub}</small></dd></div></dl>
       <Notice text={p.taxWarn} />
-      <Contact t={t} calls={CONTACTS.acquisitionTax.map((n) => ({ n }))} />
+      <Contact t={t} calls={CONTACTS.acquisitionTax.map((n) => ({ n }))} stacked />
     </div> : <div className="vg-card">
       <p className="vg-big-row">{p.carLead}</p>
       <Notice text={p.carWarn} />
-      <Contact t={t} calls={CONTACTS.vehicleTax.map((n) => ({ n }))} />
+      <Contact t={t} calls={CONTACTS.vehicleTax.map((n) => ({ n }))} stacked />
     </div>}
   </>;
 }
@@ -185,7 +185,7 @@ function P6({ t }: { t: GuideText }) {
   return <>
     <p className="vg-lead"><RichText text={p.lead} /></p>
     <div className="vg-card">
-      {rows.map(([name, pills], i) => <div key={i} className="vg-vrow"><b>{name}</b><div>{pills.map((x, j) => <span key={j}>{x}</span>)}</div></div>)}
+      {rows.map(([name, pills], i) => <div key={i} className={`vg-vrow${name === p.business ? ' business' : ''}`}><b>{name}</b><div>{pills.map((x, j) => <span key={j}>{x}</span>)}</div></div>)}
       <Notice text={p.info} info />
       <Notice text={p.warn} />
       <Contact t={t} calls={[{ n: CONTACTS.insurance }]} />
