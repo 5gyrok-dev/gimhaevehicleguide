@@ -17,13 +17,13 @@ export const chapterEntries = (chapter: number) => entries.filter((e) => e.chapt
 export const hasContent = (chapter: number) => chapterEntries(chapter).length > 0;
 export const isErrata = (lang: Language, id: string) => errata.some((e) => e.lang === lang && e.id === id);
 
-/** 문의 줄에서 전화 연결용 번호만 뽑는다. "055-330-2925, 2928" 처럼 줄여 적힌 번호에는 앞자리를 붙인다. 화면 글자는 바꾸지 않는다. */
-export function phonesOf(line: string): string[] {
-  const out: string[] = [];
+/** 문의 줄에서 전화번호를 뽑는다. label은 줄에 적힌 글자 그대로, tel은 전화 연결용("055-330-2925, 2928"처럼 줄여 적힌 번호에는 앞자리를 붙임). 화면 글자는 바꾸지 않는다. */
+export function phonesOf(line: string): { label: string; tel: string }[] {
+  const out: { label: string; tel: string }[] = [];
   let prefix = '';
   for (const m of line.matchAll(/(\d{2,3}-\d{3,4})-(\d{4})|(?<![\d-])(\d{4})(?![\d-])/g)) {
-    if (m[1] && m[2]) { prefix = m[1]; out.push(`${m[1]}-${m[2]}`); }
-    else if (m[3] && prefix) out.push(`${prefix}-${m[3]}`);
+    if (m[1] && m[2]) { prefix = m[1]; out.push({ label: m[0], tel: `${m[1]}-${m[2]}` }); }
+    else if (m[3] && prefix) out.push({ label: m[0], tel: `${prefix}-${m[3]}` });
   }
   return out;
 }

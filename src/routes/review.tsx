@@ -32,7 +32,7 @@ function Review() {
   return <div className="min-h-screen bg-background px-4 py-8 text-foreground print:px-0 print:py-0">
     <div className="mx-auto max-w-[1400px]">
       <h1 className="text-2xl font-extrabold">차량 안내 검수 페이지</h1>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">데이터 파일에 들어 있는 글자를 그대로 보여 줍니다. 책자 쪽수와 대조해 주세요. 현재 들어 있는 내용: 머리말, 8개 장 제목, 4장.</p>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">데이터 파일에 들어 있는 글자를 그대로 보여 줍니다. 책자 쪽수와 대조해 주세요. 현재 들어 있는 내용: 머리말과 1~8장 전체. 표 줄은 검수표처럼 “ | ”로 칸을 나눠 보여 줍니다(앱 화면에서는 칸마다 줄을 바꿔 배치).</p>
       <nav className="mt-5 flex flex-wrap gap-2 print:hidden">
         <Link to="/review" search={{}} className={tab(!lang)}>전체</Link>
         {languages.map((l) => <Link key={l} to="/review" search={{ lang: l }} className={tab(lang === l)}>{languageNames[l]}</Link>)}
@@ -41,7 +41,7 @@ function Review() {
       <section className="mt-8 rounded-2xl border border-guide-line p-5 break-inside-avoid">
         <h2 className="text-lg font-extrabold">정오표 (책자와 다르게 표시하는 곳)</h2>
         <ul className="mt-3 space-y-2">{errata.map((e) => <li key={`${e.id}-${e.lang}`} className="rounded-xl bg-review-mark px-4 py-3 text-sm font-semibold">
-          {e.id} · {e.lang.toUpperCase()} — 책자 “{e.printed}” → 화면 “{e.shown}” {guideText(e.lang as Language, e.id) ? '(적용됨)' : '(해당 장을 채우는 2단계에서 적용)'}
+          {e.id} · {e.lang.toUpperCase()} — 책자 “{e.printed}” → 화면 “{e.shown}” {guideText(e.lang as Language, e.id) ? '(적용됨)' : '(아직 적용 안 됨)'}
         </li>)}</ul>
       </section>
 
