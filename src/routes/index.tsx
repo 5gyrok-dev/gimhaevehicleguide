@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { ArrowLeft, Download, FileText, Image as ImageIcon, ArrowRight, Car, ChevronLeft, ChevronRight, Coins, ListChecks, Receipt, Route as RouteIcon, RotateCcw, Share2, SquareParking, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, Download, FileText, Image as ImageIcon, ArrowRight, Car, ChevronRight, Coins, ListChecks, Receipt, Route as RouteIcon, RotateCcw, Share2, SquareParking, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GuideDetail, GuideHome, LanguageButton, LanguageSheet, guideText } from '@/components/vehicle-guide/GuideScreens';
 import { documentFields, documentTitle, fieldText, languageNames, downloadText, languages, previewSize, t, type DocumentKey, type Language } from '@/guide-content';
@@ -89,7 +89,7 @@ function Guide() {
   const currentDoc: DocumentKey = selectedDocs[docIndex] ?? 'transferBoth';
   const docName = (d: DocumentKey) => c[documentTitle[d]];
   const exampleSteps: Step[] = selectedDocs.map(() => 'example');
-  const sequence: Step[] = service === 'number' ? ['language', 'service', ...exampleSteps, 'finish'] : ['language', 'service', ...([ 'visitor' as Step, ...(visitor && visitor !== 'together' ? ['preparation' as Step] : []), 'insurance' as Step, ...(insurance === false ? ['insuranceNote' as Step] : []), 'check' as Step, 'address' as Step, ...(knowsAddress === false ? ['addressNote' as Step] : []), ...exampleSteps, 'finish' as Step])];
+  const sequence: Step[] = service === 'number' ? ['service', ...exampleSteps, 'finish'] : ['service', ...([ 'visitor' as Step, ...(visitor && visitor !== 'together' ? ['preparation' as Step] : []), 'insurance' as Step, ...(insurance === false ? ['insuranceNote' as Step] : []), 'check' as Step, 'address' as Step, ...(knowsAddress === false ? ['addressNote' as Step] : []), ...exampleSteps, 'finish' as Step])];
   const progress = Math.max(1, sequence.indexOf(step === 'checkNote' ? 'check' : step === 'insuranceNote' ? 'insurance' : step === 'addressNote' ? 'address' : step) + 1 + (step === 'example' ? docIndex : 0));
 
   const go = (next: Step) => {
@@ -113,6 +113,8 @@ function Guide() {
     }
   };
   const isGuide = step === 'home' || step === 'guideDetail';
+  const isForm = !isGuide && step !== 'start' && step !== 'language';
+  const TitleTag = isGuide ? 'h1' : 'span';
   const g = guideText(language);
   const openZoom = () => { setZoom(1); setOffset({ x: 0, y: 0 }); setZoomed(true); };
   useEffect(() => {
@@ -128,20 +130,14 @@ function Guide() {
   const Choice = ({ title, detail, onClick, i = 0 }: { title: string; detail?: string; onClick: () => void; i?: number }) => <Button variant="choice" size="choice" onClick={onClick} className="guide-stagger w-full justify-between text-left" style={{ animationDelay: `${i * 60}ms` }}><span className="min-w-0 flex-1 whitespace-normal"><span className="block text-xl font-bold leading-snug">{title}</span>{detail && <span className="mt-1 block text-xs font-normal leading-snug text-muted-foreground">{detail}</span>}</span><ChevronRight aria-hidden="true" className="ml-3 shrink-0" /></Button>;
 
   return <div className="min-h-screen bg-app">
-    <div lang={isGuide ? language : undefined} className={`mx-auto flex min-h-screen w-full flex-col bg-app shadow-[0_8px_48px_var(--shadow-app)] ${isGuide ? 'vg max-w-[480px]' : 'max-w-[560px]'}`}>
-      {isGuide ? <header className="vg-top">
-        <button type="button" onClick={back} aria-label={c.back} title={c.back} className="vg-back"><ChevronLeft aria-hidden="true" /></button>
-        <h1 className={step === 'home' ? 'home' : ''}>{step === 'home' ? g.common.appTitle : g.common.guideTitle}</h1>
-        <div className="justify-self-end"><LanguageButton language={language} label={c.language} onClick={() => setLangOpen(true)} /></div>
-      </header> : <header className="px-6 pt-6 sm:px-9">
-        <div className="flex min-h-11 items-center justify-between gap-3">
-          {step !== 'start' ? <Button variant="ghost" size="icon" onClick={back} aria-label={c.back} title={c.back} className="-ml-2 shrink-0"><ArrowLeft /></Button> : <div className="h-9 w-9 shrink-0" />}
-          <span className="text-center text-sm font-bold leading-snug text-muted-foreground [word-break:keep-all]">{c.app}</span>
-          <div className="flex min-w-9 shrink-0 items-center justify-end gap-2">{step !== 'start' && !isGuide && <span className="whitespace-nowrap text-right text-sm font-semibold tabular-nums text-muted-foreground">{`${progress} / ${sequence.length}`}</span>}{step !== 'start' && step !== 'language' && <LanguageButton language={language} label={c.language} onClick={() => setLangOpen(true)} />}</div>
-        </div>
-        {step !== 'start' && !isGuide && <div role="progressbar" aria-valuenow={progress} aria-valuemin={1} aria-valuemax={sequence.length} className="mt-4 h-1.5 overflow-hidden rounded-full bg-secondary"><div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${progress / sequence.length * 100}%` }} /></div>}
-      </header>}
-      <main key={`${step}-${docIndex}`} className={isGuide ? 'vg-main' : 'guide-enter flex w-full flex-1 flex-col px-6 pb-8 pt-9 sm:px-9'}>
+    <div lang={isGuide ? language : undefined} className={`mx-auto flex min-h-screen w-full max-w-[480px] flex-col bg-app shadow-[0_8px_48px_var(--shadow-app)] ${isGuide ? 'vg' : ''}`}>
+      <header className={`app-top${isGuide ? ' sticky top-0 z-20' : ''}`}>
+        {step !== 'start' ? <button type="button" onClick={back} aria-label={c.back} title={c.back} className="app-back"><ArrowLeft aria-hidden="true" /></button> : <span aria-hidden="true" />}
+        <TitleTag className="app-title">{step === 'guideDetail' ? g.common.guideTitle : c.app}</TitleTag>
+        <div className="app-right">{isForm && <span className="app-count">{`${progress} / ${sequence.length}`}</span>}{step !== 'start' && step !== 'language' && <LanguageButton language={language} label={c.language} onClick={() => setLangOpen(true)} />}</div>
+      </header>
+      {isForm ? <div role="progressbar" aria-valuenow={progress} aria-valuemin={1} aria-valuemax={sequence.length} className="app-bar"><i style={{ width: `${progress / sequence.length * 100}%` }} /></div> : step !== 'guideDetail' && <div aria-hidden="true" className="h-2.5 shrink-0" />}
+      <main key={`${step}-${docIndex}`} className={isGuide ? `vg-main${step === 'home' ? ' home' : ''}` : `guide-enter flex w-full flex-1 flex-col px-5 pb-8 ${step === 'start' ? 'pt-9' : ''}`}>
         {step === 'start' && <div className="flex flex-1 flex-col justify-center pb-14 pt-0">
           <div className="mx-auto mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-bold tracking-wider text-secondary-foreground"><span className="h-2.5 w-2.5 rounded-full bg-primary" />VEHICLE REGISTRATION</div>
           <h1 className="text-center text-[2.2rem] font-extrabold leading-tight text-foreground">{c.startTitle}</h1>
@@ -226,7 +222,7 @@ function Guide() {
     </div>
     {langOpen && <LanguageSheet language={language} title={c.language} onPick={setLanguage} onClose={() => setLangOpen(false)} />}
     {saveOpen && <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/40" onClick={() => setSaveOpen(false)}>
-      <div role="dialog" aria-modal="true" aria-label={dl.title} onClick={e => e.stopPropagation()} className="guide-enter w-full max-w-[560px] rounded-t-3xl bg-card px-6 pb-8 pt-6 shadow-[0_-8px_32px_var(--shadow-app)]">
+      <div role="dialog" aria-modal="true" aria-label={dl.title} onClick={e => e.stopPropagation()} className="guide-enter w-full max-w-[480px] rounded-t-3xl bg-card px-6 pb-8 pt-6 shadow-[0_-8px_32px_var(--shadow-app)]">
         <p className="mb-5 text-center text-lg font-bold">{dl.title}</p>
         <div className="space-y-3">
           <Button variant="outline" className="h-14 w-full justify-start gap-3 text-base font-bold" onClick={() => { setSaveOpen(false); toast(dl.pdfToast); void saveFile(docs[currentDoc].pdf, `${docs[currentDoc].file}.pdf`, 'application/pdf'); }}><FileText className="text-primary" />{dl.pdf}</Button>

@@ -8,13 +8,13 @@ export const guideText = (language: Language): GuideText => GUIDE[language] ?? G
 
 export function LanguageButton({ language, label, onClick }: { language: Language; label: string; onClick: () => void }) {
   return <button type="button" onClick={onClick} aria-label={label} title={label} className="inline-flex h-11 shrink-0 cursor-pointer items-center">
-    <span className="inline-flex items-center gap-1 rounded-full border border-guide/25 bg-guide-soft px-2.5 py-1.5 text-xs font-bold text-guide"><Globe aria-hidden="true" className="h-3.5 w-3.5" />{language.toUpperCase()}</span>
+    <span className="inline-flex items-center gap-1 rounded-full border border-guide/25 bg-guide-soft px-2 py-1 text-[11.5px] font-bold leading-normal text-guide"><Globe aria-hidden="true" className="h-[13px] w-[13px]" />{language.toUpperCase()}</span>
   </button>;
 }
 
 export function LanguageSheet({ language, title, onPick, onClose }: { language: Language; title: string; onPick: (lang: Language) => void; onClose: () => void }) {
   return <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/40" onClick={onClose}>
-    <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="guide-sheet w-full max-w-[560px] rounded-t-3xl bg-card px-5 pb-8 pt-3">
+    <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="guide-sheet w-full max-w-[480px] rounded-t-3xl bg-card px-5 pb-8 pt-3">
       <div aria-hidden="true" className="mx-auto mb-4 h-1 w-10 rounded-full bg-border" />
       <ul className="space-y-1.5">{languages.map((lang) => <li key={lang}>
         <button type="button" lang={lang} aria-pressed={lang === language} onClick={() => { onPick(lang); onClose(); }} className={`flex min-h-14 w-full cursor-pointer items-center justify-between rounded-2xl border px-5 text-left text-lg font-bold transition-colors duration-200 ${lang === language ? 'border-guide bg-guide-soft text-guide' : 'border-transparent text-foreground hover:bg-guide-soft'}`}>
