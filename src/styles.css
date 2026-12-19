@@ -22,6 +22,13 @@
   --color-highlight: var(--highlight);
   --color-gold: var(--gold);
   --color-cream: var(--cream);
+  --color-guide: var(--guide);
+  --color-guide-soft: var(--guide-soft);
+  --color-guide-line: var(--guide-line);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-line: var(--warn-line);
+  --color-review-mark: var(--review-mark);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -50,6 +57,14 @@
   --shadow-app: oklch(0.23 0.035 255 / 0.06);
   --gold: oklch(0.84 0.13 85);
   --cream: oklch(0.975 0.018 245);
+  --guide: #2563eb;
+  --guide-soft: oklch(0.965 0.022 262);
+  --guide-line: oklch(0.925 0.012 258);
+  --guide-ring: oklch(0.55 0.21 263 / 0.14);
+  --warn: oklch(0.42 0.14 25);
+  --warn-soft: oklch(0.97 0.018 22);
+  --warn-line: oklch(0.88 0.06 22);
+  --review-mark: oklch(0.94 0.12 98);
   --gradient-app: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(1 0 0) 100%);
   --gradient-primary: linear-gradient(180deg, var(--primary-soft), var(--primary));
   --shadow-button: 0 6px 16px -6px oklch(0.56 0.15 253 / 0.55), inset 0 1px 0 oklch(1 0 0 / 0.25);
@@ -63,5 +78,9 @@
 .bg-app { background: var(--gradient-app); }
 .guide-enter { animation: guide-enter .22s ease-out; }
 .guide-stagger { animation: guide-enter .22s ease-out both; }
+.guide-expand { animation: guide-expand .3s cubic-bezier(.2,.7,.2,1); }
+.guide-sheet { animation: guide-sheet .26s cubic-bezier(.2,.7,.2,1); }
+@keyframes guide-expand { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes guide-sheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @keyframes guide-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .guide-enter, .guide-stagger { animation: none; } * { transition-duration: 0s !important; } }
+@media (prefers-reduced-motion: reduce) { .guide-enter, .guide-stagger, .guide-expand, .guide-sheet { animation: none; } * { transition-duration: 0s !important; } }
