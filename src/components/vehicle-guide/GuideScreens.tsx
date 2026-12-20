@@ -128,7 +128,7 @@ function P2({ t }: { t: GuideText }) {
           <div className="doc"><b>{p.docSellerLabel}</b>{p.docSeller}</div>
         </div>
       </details>
-      <Contact t={t} calls={[{ n: CONTACTS.transferPenalty }]} />
+      <Contact t={t} calls={[{ n: CONTACTS.transferPenalty, label: p.labelPenalty }, { n: CONTACTS.transferRegistration, label: p.labelRegistration }]} />
     </div>
   </>;
 }

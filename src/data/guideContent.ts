@@ -18,8 +18,9 @@ export const CONTACTS = {
   acquisitionTax: ["055-330-2925", "055-330-2928", "055-330-2768"],
   // 1. 지방세 — 자동차세
   vehicleTax: ["055-330-4308", "055-330-4309", "055-330-4310"],
-  // 2. 이전등록 — ★임시번호★ 범칙금 담당자 번호가 확정되면 이 한 줄만 바꾸면 됩니다.
-  transferPenalty: "055-330-3576",
+  // 2. 이전등록 — 범칙금 / 이전등록 문의
+  transferPenalty: "055-330-2931",
+  transferRegistration: "055-330-3576",
   // 3. 말소등록
   deregistration: "055-330-2845",
   // 4. 이륜자동차 신고
@@ -92,6 +93,8 @@ const ko = {
     carWarn: "체납하면 **가산세**가 붙고, **번호판이 영치**될 수 있습니다.",
   },
   p2: {
+    labelPenalty: "범칙금",
+    labelRegistration: "이전등록",
     lead: "자동차를 양수받은 사람은 아래 기한 안에 이전등록을 해야 합니다.",
     colType: "구분",
     colDeadline: "기한",
@@ -264,6 +267,8 @@ const en: GuideText = {
     carWarn: "If unpaid, **additional tax** is added and your **license plate may be seized**.",
   },
   p2: {
+    labelPenalty: "Penalty",
+    labelRegistration: "Transfer registration",
     lead: "Anyone who takes over a vehicle must complete transfer registration within the period below.",
     colType: "Type",
     colDeadline: "Deadline",
@@ -444,6 +449,8 @@ const zh: GuideText = {
     carWarn: "欠缴将被征收**加算税**，并可能被**收缴车牌**。",
   },
   p2: {
+    labelPenalty: "罚款",
+    labelRegistration: "转移登记",
     lead: "受让机动车的人必须在以下期限内办理转移登记。",
     colType: "类别",
     colDeadline: "期限",
@@ -613,6 +620,8 @@ const vi: GuideText = {
     carWarn: "Nếu nợ thuế sẽ bị tính **thuế phụ trội** và có thể bị **tạm giữ biển số xe**.",
   },
   p2: {
+    labelPenalty: "Tiền phạt",
+    labelRegistration: "Đăng ký chuyển nhượng",
     lead: "Người nhận chuyển nhượng xe phải đăng ký chuyển nhượng trong thời hạn dưới đây.",
     colType: "Loại",
     colDeadline: "Thời hạn",
@@ -803,6 +812,8 @@ const uz: GuideText = {
     carWarn: "To‘lanmasa **qo‘shimcha soliq** hisoblanadi va **davlat raqami olib qo‘yilishi** mumkin.",
   },
   p2: {
+    labelPenalty: "Jarima",
+    labelRegistration: "Egalikni o‘tkazish",
     lead: "Avtomobilni qabul qilib olgan shaxs quyidagi muddatda egalikni o‘tkazish ro‘yxatidan o‘tishi shart.",
     colType: "Turi",
     colDeadline: "Muddat",
