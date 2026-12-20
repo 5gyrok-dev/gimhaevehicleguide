@@ -131,9 +131,9 @@ function Guide() {
 
   return <div className="min-h-screen bg-app">
     <div lang={isGuide ? language : undefined} className={`mx-auto flex min-h-screen w-full max-w-[480px] flex-col bg-app shadow-[0_8px_48px_var(--shadow-app)] ${isGuide ? 'vg' : ''}`}>
-      <header className={`app-top${isGuide ? ' sticky top-0 z-20' : ''}`}>
+      <header className={`app-top${step !== 'guideDetail' ? ' app-top-service' : ''}${step === 'start' ? ' app-top-start' : ''}${isGuide ? ' sticky top-0 z-20' : ''}`}>
         {step !== 'start' ? <button type="button" onClick={back} aria-label={c.back} title={c.back} className="app-back"><ArrowLeft aria-hidden="true" /></button> : <span aria-hidden="true" />}
-        <TitleTag className="app-title">{step === 'guideDetail' ? g.common.guideTitle : c.app}</TitleTag>
+        <TitleTag lang={language} className="app-title">{step === 'guideDetail' ? g.common.guideTitle : c.app}</TitleTag>
         <div className="app-right">{isForm && <span className="app-count">{`${progress} / ${sequence.length}`}</span>}{step !== 'start' && step !== 'language' && <LanguageButton language={language} label={c.language} onClick={() => setLangOpen(true)} />}</div>
       </header>
       {isForm ? <div role="progressbar" aria-valuenow={progress} aria-valuemin={1} aria-valuemax={sequence.length} className="app-bar"><i style={{ width: `${progress / sequence.length * 100}%` }} /></div> : step !== 'guideDetail' && <div aria-hidden="true" className="h-2.5 shrink-0" />}
