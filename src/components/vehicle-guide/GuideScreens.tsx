@@ -100,7 +100,7 @@ function P1({ t }: { t: GuideText }) {
     <Seg labels={[p.tabTax, p.tabCar]} value={tab} onChange={setTab} />
     {tab === 0 ? <div className="vg-card">
       <p className="vg-big-row">{p.taxLead}</p>
-      <dl className="vg-kv mt"><div><dt>{p.deadlineLabel}</dt><dd><RichText text={p.deadline} /><small>{p.deadlineSub}</small></dd></div></dl>
+      <dl className="vg-kv vg-emphasis-labels mt"><div><dt>{p.deadlineLabel}</dt><dd><RichText text={p.deadline} /><small>{p.deadlineSub}</small></dd></div></dl>
       <Notice text={p.taxWarn} />
       <Contact t={t} calls={CONTACTS.acquisitionTax.map((n) => ({ n }))} stacked />
     </div> : <div className="vg-card">
@@ -137,7 +137,7 @@ function P3({ t }: { t: GuideText }) {
   return <>
     <p className="vg-lead"><RichText text={p.lead} /></p>
     <div className="vg-card">
-      <dl className="vg-kv"><div><dt>{p.label}</dt><dd className="lg"><RichText text={p.value} /><small>{p.sub}</small></dd></div></dl>
+      <dl className="vg-kv vg-emphasis-labels"><div><dt>{p.label}</dt><dd className="lg"><RichText text={p.value} /><small>{p.sub}</small></dd></div></dl>
       <Notice text={p.warn} />
       <details className="vg-details">
         <summary>{p.docsTitle}<Icon d={I.down} /></summary>
