@@ -215,7 +215,7 @@ function Guide() {
           <p className="mt-3 text-center text-base text-muted-foreground">{c.finishNote}</p>
           <div className="my-8 flex justify-center"><img src={kioskImage.url} alt="" draggable={false} className="h-44 w-auto" /></div>
           <Button variant="guide" size="guide" onClick={reset} className="w-full justify-center text-center"><span className="flex items-center gap-2"><RotateCcw aria-hidden="true" />{c.restart}</span></Button>
-          <Button variant="outline" size="guide" onClick={shareLink} className="mt-3 w-full justify-center border-primary/45 bg-card text-primary hover:bg-primary/5 hover:text-primary"><span className="flex items-center gap-2"><Share2 aria-hidden="true" />{c.share}</span></Button>
+          <Button variant="outline" size="guide" onClick={shareLink} className="vg-share mt-3 w-full justify-center"><span className="flex items-center gap-2"><Share2 aria-hidden="true" />{c.share}</span></Button>
           <div className="flex-1" />
         </>}
       </main>
