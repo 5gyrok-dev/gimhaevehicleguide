@@ -115,6 +115,9 @@
 .app-top-service .app-title { white-space: nowrap; }
 .app-top-start { grid-template-columns: 0 minmax(0, 1fr) 0; padding-top: 0; padding-bottom: 0; }
 .app-top-start .app-right { display: none; }
+@media (max-width: 360px) {
+  .app-top-service { padding-inline: 12px; }
+}
 .app-back { appearance: none; background: none; border: 0; padding: 0; width: 36px; height: 36px; margin-left: -8px; display: grid; place-items: center; border-radius: 10px; color: var(--vg-ink); cursor: pointer; }
 .app-back:hover { background: var(--vg-fill); }
 .app-back svg { width: 20px; height: 20px; }
