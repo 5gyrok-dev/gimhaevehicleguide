@@ -166,7 +166,7 @@ function P4({ t }: { t: GuideText }) {
 function P5({ t }: { t: GuideText }) {
   const p = t.p5;
   return <>
-    <p className="vg-lead"><RichText text={p.lead} /><small>{p.note}</small></p>
+    <p className="vg-lead"><RichText text={p.lead} /><small><RichText text={p.note} /></small></p>
     <div className="vg-card">
       <dl className="vg-kv">
         <div><dt>{p.labelPrep}</dt><dd><RichText text={p.prep} /></dd></div>

@@ -141,7 +141,7 @@ const ko = {
   },
   p5: {
     lead: "모든 자동차 소유자는 정기검사를 받아야 합니다.",
-    note: "※ 배기량 260cc 초과 대형 이륜자동차, 2018.1.1. 이후 제작된 50cc 이상 이륜자동차 포함",
+    note: "※ 배기량 260cc 초과 대형 이륜 자동차\n※ 2018.1.1.이후 제작된 50cc 이상 이륜자동차",
     labelPrep: "준비물",
     labelCycle: "검사주기",
     labelPeriod: "검사기간",
@@ -322,7 +322,7 @@ const en: GuideText = {
   },
   p5: {
     lead: "All vehicle owners must have their vehicle inspected regularly.",
-    note: "※ Includes large motorcycles over 260cc and motorcycles of 50cc or more manufactured on or after Jan 1, 2018",
+    note: "※ Large motorcycles with an engine displacement over 260cc\n※ Motorcycles of 50cc or more manufactured on or after Jan 1, 2018",
     labelPrep: "What to bring",
     labelCycle: "Inspection cycle",
     labelPeriod: "Inspection period",
@@ -497,7 +497,7 @@ const zh: GuideText = {
   },
   p5: {
     lead: "所有机动车车主都必须接受定期检查。",
-    note: "※ 包括排量超过260cc的大型两轮车，以及2018年1月1日以后制造的50cc以上两轮机动车",
+    note: "※ 排量超过260cc的大型两轮机动车\n※ 2018年1月1日以后制造的50cc以上两轮机动车",
     labelPrep: "准备材料",
     labelCycle: "检验周期",
     labelPeriod: "检验期限",
@@ -675,7 +675,7 @@ const vi: GuideText = {
   },
   p5: {
     lead: "Tất cả chủ sở hữu xe ô tô phải kiểm định định kỳ.",
-    note: "※ Bao gồm xe 2 bánh phân khối lớn trên 260cc và xe 2 bánh từ 50cc trở lên sản xuất sau ngày 01/01/2018",
+    note: "※ Xe 2 bánh phân khối lớn trên 260cc\n※ Xe 2 bánh từ 50cc trở lên sản xuất sau ngày 01/01/2018",
     labelPrep: "Hồ sơ cần mang",
     labelCycle: "Chu kỳ kiểm định",
     labelPeriod: "Thời hạn kiểm định",
@@ -867,7 +867,7 @@ const uz: GuideText = {
   },
   p5: {
     lead: "Barcha avtomobil egalari muntazam texnik ko‘rikdan o‘tishi shart.",
-    note: "※ Dvigatel hajmi 260cc dan katta mototsikllar va 2018-yil 1-yanvardan keyin ishlab chiqarilgan 50cc dan katta mototsikllar ham kiradi",
+    note: "※ Dvigatel hajmi 260cc dan katta yirik mototsikllar\n※ 2018-yil 1-yanvardan keyin ishlab chiqarilgan, dvigatel hajmi 50cc yoki undan katta mototsikllar",
     labelPrep: "Kerakli hujjatlar",
     labelCycle: "Ko‘rik davri",
     labelPeriod: "Ko‘rik muddati",
