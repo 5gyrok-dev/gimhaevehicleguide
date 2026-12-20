@@ -142,7 +142,7 @@ function Guide() {
           <div className="mx-auto mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-bold tracking-wider text-secondary-foreground"><span className="h-2.5 w-2.5 rounded-full bg-primary" />VEHICLE REGISTRATION</div>
           <h1 className="text-center text-[2.2rem] font-extrabold leading-tight text-foreground">{c.startTitle}</h1>
           <div className="my-6 flex justify-center"><img src={flowImage.url} alt="" draggable={false} className="h-auto w-full max-w-[420px]" /></div>
-          <div className="mt-6"><Primary onClick={() => go('language')}>START</Primary></div>
+          <div className="vg-start mt-6"><Primary onClick={() => go('language')}>START</Primary></div>
         </div>}
         {step === 'language' && <>
           <p className="mb-2 text-xs font-bold uppercase text-primary">LANGUAGE</p><h1 className="mb-8 text-[1.9rem] font-extrabold leading-snug">{c.language}</h1>
