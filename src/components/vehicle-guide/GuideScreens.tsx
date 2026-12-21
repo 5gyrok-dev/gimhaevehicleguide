@@ -170,8 +170,7 @@ function P5({ t }: { t: GuideText }) {
     <div className="vg-card">
       <dl className="vg-kv vg-inspection-kv">
         <div><dt>{p.labelPrep}</dt><dd><RichText text={p.prep} /></dd></div>
-        <div><dt>{p.labelCycle}</dt><dd>{p.cycle.map((c, i) => <div key={i} className={i > 0 ? 'gap' : ''}>{c.t}<small>{c.s}</small></div>)}</dd></div>
-        <div><dt>{p.labelPeriod}</dt><dd><RichText text={p.period} /><small>{p.periodSub}</small></dd></div>
+        <div><dt>{p.labelPeriod}</dt><dd>{p.period.map((c, i) => <div key={i} className={i > 0 ? 'gap' : ''}>{c.t}<small><RichText text={c.s} /></small></div>)}<small>{p.periodSub}</small></dd></div>
         <div><dt>{p.labelAlert}</dt><dd><RichText text={p.alert} /><small>{p.alertSub}</small></dd></div>
       </dl>
       <Notice text={p.warn} />
