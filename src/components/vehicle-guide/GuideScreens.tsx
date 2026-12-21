@@ -76,7 +76,7 @@ function Seg({ labels, value, onChange }: { labels: [string, string]; value: num
   return <div className="vg-seg" role="tablist">{labels.map((label, i) => <button key={i} type="button" role="tab" aria-selected={value === i} className={value === i ? 'on' : ''} onClick={() => onChange(i)}>{label}</button>)}</div>;
 }
 const Footer = ({ t }: { t: GuideText }) => <footer className="vg-footer">{t.common.footer}</footer>;
-const delinquentCalls = (t: GuideText): Call[] => [{ n: CONTACTS.delinquentTax, label: t.common.labelTax }, { n: CONTACTS.delinquentFine, label: t.common.labelFine }];
+const delinquentCalls = (t: GuideText): Call[] => [{ n: CONTACTS.delinquentTax, label: t.common.labelTax }];
 const won = (n: number) => n.toLocaleString('en-US');
 
 export function GuideHome({ language, onApply, onOpen }: { language: Language; onApply: () => void; onOpen: (page: number) => void }) {

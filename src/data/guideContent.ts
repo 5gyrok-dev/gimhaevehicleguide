@@ -31,9 +31,8 @@ export const CONTACTS = {
   insurance: "055-330-2767",
   // 7. 주차위반
   parking: "055-330-3566",
-  // 8·9. 체납 불이익 / 납부방법 (지방세 담당, 과태료 담당)
-  delinquentTax: "055-330-3501",
-  delinquentFine: "055-330-0851",
+  // 8·9. 체납 불이익 / 납부방법 (지방세 담당)
+  delinquentTax: "055-330-3507",
 } as const;
 
 /** "055-330-3576" → "tel:0553303576" */
