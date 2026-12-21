@@ -144,7 +144,7 @@ const ko = {
     labelPrep: "준비물",
     labelPeriod: "검사기간",
     labelAlert: "알림 신청",
-    prep: "자동차등록증, 보험 가입증명서",
+    prep: "자동차등록증",
     period: [
       { t: "자가용", s: "검사유효기간 만료일 전 {{90일}}, 후 {{31일}} 이내" },
       { t: "이륜차", s: "검사유효기간 만료일 전후 {{31일}} 이내" },
@@ -323,7 +323,7 @@ const en: GuideText = {
     labelPrep: "What to bring",
     labelPeriod: "Inspection period",
     labelAlert: "Reminder service",
-    prep: "Vehicle registration certificate, insurance certificate",
+    prep: "Vehicle registration certificate",
     period: [
       { t: "Private vehicles", s: "Within {{90 days}} before and {{31 days}} after the inspection validity expiry date" },
       { t: "Motorcycles", s: "Within {{31 days}} before or after the inspection validity expiry date" },
@@ -496,7 +496,7 @@ const zh: GuideText = {
     labelPrep: "准备材料",
     labelPeriod: "检验期限",
     labelAlert: "申请提醒",
-    prep: "机动车登记证、保险凭证",
+    prep: "机动车登记证",
     period: [
       { t: "私家车", s: "检验有效期结束日前{{90日}}、后{{31日}}以内" },
       { t: "两轮车", s: "检验有效期结束日前后{{31日}}以内" },
@@ -672,7 +672,7 @@ const vi: GuideText = {
     labelPrep: "Hồ sơ cần mang",
     labelPeriod: "Thời hạn kiểm định",
     labelAlert: "Đăng ký nhắc hạn",
-    prep: "Giấy chứng nhận đăng ký xe, giấy chứng nhận bảo hiểm",
+    prep: "Giấy chứng nhận đăng ký xe",
     period: [
       { t: "Xe cá nhân", s: "Trong vòng {{90 ngày}} trước và {{31 ngày}} sau ngày hết hạn hiệu lực kiểm định" },
       { t: "Xe 2 bánh", s: "Trong vòng {{31 ngày}} trước hoặc sau ngày hết hạn hiệu lực kiểm định" },
@@ -862,7 +862,7 @@ const uz: GuideText = {
     labelPrep: "Kerakli hujjatlar",
     labelPeriod: "Ko‘rik muddati",
     labelAlert: "Eslatma xizmati",
-    prep: "Avtomobil ro‘yxat guvohnomasi, sug‘urta hujjati",
+    prep: "Avtomobil ro‘yxat guvohnomasi",
     period: [
       { t: "Shaxsiy avtomobil", s: "Ko‘rik muddati tugash sanasidan {{90 kun}} oldin va {{31 kun}} keyin" },
       { t: "Mototsikl", s: "Ko‘rik muddati tugash sanasidan {{31 kun}} oldin yoki keyin" },
