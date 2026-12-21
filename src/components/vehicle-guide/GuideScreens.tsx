@@ -76,7 +76,7 @@ function Seg({ labels, value, onChange }: { labels: [string, string]; value: num
   return <div className="vg-seg" role="tablist">{labels.map((label, i) => <button key={i} type="button" role="tab" aria-selected={value === i} className={value === i ? 'on' : ''} onClick={() => onChange(i)}>{label}</button>)}</div>;
 }
 const Footer = ({ t }: { t: GuideText }) => <footer className="vg-footer">{t.common.footer}</footer>;
-const delinquentCalls = (t: GuideText): Call[] => [{ n: CONTACTS.delinquentTax, label: t.common.labelTax }];
+const delinquentCalls = (): Call[] => [{ n: CONTACTS.delinquentTax }];
 const won = (n: number) => n.toLocaleString('en-US');
 
 export function GuideHome({ language, onApply, onOpen }: { language: Language; onApply: () => void; onOpen: (page: number) => void }) {
@@ -229,7 +229,7 @@ function P8({ t }: { t: GuideText }) {
   return <>
     <p className="vg-lead"><RichText text={p.lead} /></p>
     {p.items.map((item, i) => <div key={i} className="vg-row"><em>{String(i + 1).padStart(2, '0')}</em><div><h3>{item.t}</h3>{item.d && <p><RichText text={item.d} /></p>}</div></div>)}
-    <div className="vg-card after-rows"><Contact t={t} calls={delinquentCalls(t)} bare /></div>
+    <div className="vg-card after-rows"><Contact t={t} calls={delinquentCalls()} bare /></div>
   </>;
 }
 function P9({ t }: { t: GuideText }) {
@@ -247,7 +247,7 @@ function P9({ t }: { t: GuideText }) {
         </td></tr>
       </tbody>
     </table>
-    <Contact t={t} calls={delinquentCalls(t)} />
+    <Contact t={t} calls={delinquentCalls()} />
   </div>;
 }
 
