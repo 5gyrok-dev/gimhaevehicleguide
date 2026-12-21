@@ -160,7 +160,7 @@ const ko = {
     lead: "자동차 의무보험(책임보험)은 **공휴일**을 포함해 **빠짐없이** 가입해야 합니다.",
     moto: "이륜차",
     private: "자가용",
-    business: "사업용",
+    business: "영업용",
     pill1: "대인Ⅰ",
     pill2: "대인Ⅱ",
     pillProp: "대물",
