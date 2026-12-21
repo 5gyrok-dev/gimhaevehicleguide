@@ -151,6 +151,7 @@
 .vg-kv dt, .vg-tbl td.k, .vg-vrow > b, .vg-row h3, .vg-details .doc b { font-size: 14.5px; font-weight: 800; color: var(--vg-ink); }
 .vg-kv dd { font-size: 14.5px; font-weight: 500; }
 .vg-kv dd small { color: var(--vg-muted); font-weight: 400; margin-top: 2px; }
+.vg-kv dd .vg-period-sub { margin-top: 0; margin-bottom: 12px; color: var(--vg-ink); font-weight: 800; }
 .vg-kv dd .gap { margin-top: 6px; }
 .vg-kv dd.lg .vg-hl { font-size: 20px; }
 .vg-tbl { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--guide-line); border-radius: 16px; overflow: hidden; font-size: 14.5px; }
