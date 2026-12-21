@@ -118,11 +118,11 @@ const ko = {
     docs: [
       "자동차말소등록신청서",
       "자동차등록증",
-      "사업용인 경우 감차등록수리 공문 또는 대폐필증",
+      "영업용인 경우 감차등록수리 공문 또는 대폐필증",
       "폐차업자가 발급한 폐차 인수증명서",
       "신분증",
       "대리인 신청 시: 위임장, 위임인 신분증 사본, 대리인 신분증",
-      "차량 취득세 영수필통지서",
+      "차량 등록면허세 영수필통지서",
     ],
   },
   p4: {
@@ -303,7 +303,7 @@ const en: GuideText = {
       "Acceptance certificate for the scrapped vehicle issued by the scrap company",
       "ID card",
       "If applying by proxy: power of attorney, copy of the principal's ID card, proxy's ID card",
-      "Vehicle acquisition tax payment notice receipt",
+      "Vehicle registration and license tax payment notice receipt",
     ],
   },
   p4: {
@@ -478,7 +478,7 @@ const zh: GuideText = {
       "回收企业（报废场）开具的报废车辆接收证明",
       "身份证",
       "代理人申请时：委托书、委托人身份证复印件、代理人身份证",
-      "车辆购置税完税证明",
+      "车辆登记许可税完税证明",
     ],
   },
   p4: {
@@ -656,7 +656,7 @@ const vi: GuideText = {
       "Giấy chứng nhận tiếp nhận xe hủy do công ty hủy xe cấp",
       "Chứng minh thư",
       "Khi có người làm thay: giấy ủy quyền, bản sao chứng minh thư của người ủy quyền, chứng minh thư của người làm thay",
-      "Giấy biên nhận thông báo thuế trước bạ",
+      "Giấy biên nhận thông báo đã nộp thuế đăng ký và cấp phép xe",
     ],
   },
   p4: {
@@ -848,7 +848,7 @@ const uz: GuideText = {
       "Utilizatsiya korxonasi bergan avtomobilni qabul qilish guvohnomasi",
       "Shaxsni tasdiqlovchi hujjat",
       "Vakil orqali bo‘lsa: ishonchnoma, ishonch beruvchi hujjatining nusxasi, vakilning hujjati",
-      "Avtomobil xarid solig‘i to‘langanligi haqidagi kvitansiya",
+      "Avtomobilni ro‘yxatdan o‘tkazish va litsenziya solig‘i to‘langanligi haqidagi kvitansiya",
     ],
   },
   p4: {
